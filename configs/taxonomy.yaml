@@ -1,0 +1,37 @@
+version: "1.0"
+scope: "lesions_only"
+
+# Unified 8-class lesion taxonomy
+classes:
+    - mel # Melanoma (High-risk)
+    - bcc # Basal cell carcinoma (High-risk)
+    - scc # Squamous cell carcinoma (High-risk)
+    - akiec # Actinic keratoses / intraepithelial carcinoma (High-risk / pre-malignant)
+    - nv # Melanocytic nevi (Benign)
+    - bkl # Benign keratosis-like lesions (Benign)
+    - df # Dermatofibroma (Benign)
+    - vasc # Vascular lesions (Benign)
+
+high_risk_classes:
+    - mel
+    - bcc
+    - scc
+    - akiec
+
+# Source dataset label -> Unified class
+mappings:
+    ham10000:
+        mel: mel
+        bcc: bcc
+        akiec: akiec
+        nv: nv
+        bkl: bkl
+        df: df
+        vasc: vasc
+    pad_ufes_20:
+        MEL: mel
+        BCC: bcc
+        SCC: scc
+        ACK: akiec # Approximate mapping; document in datasheet.md
+        NEV: nv
+        SEK: bkl # Approximate mapping; document in datasheet.md
